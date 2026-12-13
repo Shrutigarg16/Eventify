@@ -28,6 +28,14 @@ export async function getMyBookings() {
     })
   );
 }
+// Get all bookings (admin only).
+export async function getAllBookings() {
+  return handleResponse(
+    await fetch(`${API_URL}/all`, {
+      headers: getAuthHeaders()
+    })
+  );
+}
 
 // Cancel a booking.
 export async function cancelBooking(bookingId) {

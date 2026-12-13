@@ -65,7 +65,7 @@ describe('Bookings API', () => {
     const response = await request(app)
       .post(`/api/events/${eventId}/book`)
       .set('Authorization', `Bearer ${userToken}`)
-      .send({ quantity: 2 });
+     .send({ tickets: 2 });
 
     expect(response.status).toBe(201);
     expect(response.body.message).toBeDefined();

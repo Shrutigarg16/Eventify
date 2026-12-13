@@ -1,7 +1,7 @@
 const { getDatabase, saveDatabase } = require('../config/database');
 
 function bookEvent(req, res) {
-  const quantity = Number(req.body.quantity);
+ const quantity = Number(req.body.tickets ?? req.body.quantity);
   const eventId = Number(req.params.id);
   const userId = req.user.id;
 
@@ -101,6 +101,35 @@ function getMyBookings(req, res) {
   return res.json(bookings);
 }
 
+function getAllBookings(req, res) {
+  if (req.user.role !== 'admin') {
+  return res.status(403).json({ message: 'Admin access required' });
+}
+  const db = getDatabase();
+
+  const result = db.exec(
+    `SELECT
+       b.*,
+       e.name AS event_name,
+       e.venue,
+       e.city,
+       e.category,
+       e.date,
+       e.image_url
+     FROM bookings b
+     JOIN events e ON b.event_id = e.id
+     ORDER BY b.booking_date DESC`
+  );
+
+  const bookings = result.length
+    ? result[0].values.map(row =>
+        Object.fromEntries(result[0].columns.map((col, i) => [col, row[i]]))
+      )
+    : [];
+
+  return res.json(bookings);
+}
+
 function cancelBooking(req, res) {
   const db = getDatabase();
 
@@ -154,4 +183,4 @@ function cancelBooking(req, res) {
   }
 }
 
-module.exports = { bookEvent, getMyBookings, cancelBooking };
+module.exports = { bookEvent, getMyBookings, cancelBooking, getAllBookings };

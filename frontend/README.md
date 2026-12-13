@@ -1,16 +1,76 @@
-# React + Vite
+# Eventify Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+The frontend of Eventify, a full-stack event ticket booking application developed as part of the Incubyte assessment.
 
-Currently, two official plugins are available:
+Built using React and Vite, it provides an interface for customers to discover events, book tickets, manage bookings, and for administrators to manage events.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Technology Stack
 
-## React Compiler
+- React
+- Vite
+- JavaScript
+- HTML
+- CSS
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Features
 
-## Expanding the ESLint configuration
+### Customer Interface
+- User registration and login.
+- Browse and search events.
+- Filter events.
+- Book event tickets.
+- View booking history.
+- Cancel bookings.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+### Admin Interface
+- Create events.
+- Update event details.
+- Delete events.
+- Add seats to existing events.
+- View all customer bookings.
+
+## Installation
+
+Clone the repository:
+
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd Eventify/frontend
+npm install
+```
+
+## Running the Application
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+Open the local URL displayed by Vite in your browser.
+
+## Production Build
+
+To create an optimized production build:
+
+```bash
+npm run build
+```
+
+## Preview Production Build
+
+```bash
+npm run preview
+```
+
+## Backend Connection
+
+The frontend communicates with the Eventify backend through REST APIs.
+
+Make sure the backend server is running and the frontend API configuration points to the correct backend URL.
+
+## Author
+
+Shruti Garg
+
+B.Tech – Information Technology

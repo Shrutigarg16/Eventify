@@ -9,7 +9,7 @@ import {
   deleteEvent,
   addSeats
 } from './api/events'
-import { getMyBookings, cancelBooking } from './api/bookings'
+import { getMyBookings, getAllBookings, cancelBooking } from './api/bookings'
 import './App.css'
 
 const API_BASE_URL = 'http://localhost:5000'
@@ -48,6 +48,7 @@ function App() {
   () => localStorage.getItem('eventifyCity') || ''
 )
   const [events, setEvents] = useState([])
+  const [allBookings, setAllBookings] = useState([])
   const [selectedEvent, setSelectedEvent] = useState(() => {
   try {
     return JSON.parse(localStorage.getItem('eventifySelectedEvent')) || null
@@ -176,6 +177,14 @@ useEffect(() => {
       setEventsLoading(false)
     }
   }
+  async function loadAllBookings() {
+  try {
+    const data = await getAllBookings()
+    setAllBookings(data)
+  } catch (err) {
+    setError(err.message)
+  }
+}
 
   async function handleAuthSubmit(e) {
     e.preventDefault()
@@ -225,9 +234,10 @@ localStorage.setItem('eventifyToken', data.token)
       const result = await bookEvent(event.id, quantity)
       setNotice(result.message || 'Booking successful!')
       await loadEvents()
-    } catch (err) {
-      setNotice(err.message)
-    }
+   } catch (err) {
+  setNotice('')
+  setError(err.message)
+}
   }
 
   async function loadBookings() {
@@ -243,7 +253,7 @@ localStorage.setItem('eventifyToken', data.token)
     }
   }
    async function handleCancellation(bookingId) {
-    if (!window.confirm('Are you sure you want to cancel this booking?')) {
+    if (!window.confirm('Are you sure you want to cncel this booking?')) {
       return
     }
 
@@ -252,8 +262,8 @@ localStorage.setItem('eventifyToken', data.token)
       setNotice(result.message || 'Booking cancelled.')
       await loadBookings()
     } catch (err) {
-      setNotice(err.message)
-    }
+  setError(err.message)
+}
   }
 
   function handleEventFormChange(e) {
@@ -884,6 +894,25 @@ localStorage.removeItem('eventifySelectedEvent')
           <option value="Sports">Sports</option>
           <option value="Technology">Technology</option>
         </select>
+        <label>
+  From date
+  <input
+    type="date"
+    name="dateFrom"
+    value={filters.dateFrom || ''}
+    onChange={updateFilter}
+  />
+</label>
+
+<label>
+  To date
+  <input
+    type="date"
+    name="dateTo"
+    value={filters.dateTo || ''}
+    onChange={updateFilter}
+  />
+</label>
 
         <input
           type="number"
@@ -931,7 +960,13 @@ localStorage.removeItem('eventifySelectedEvent')
           <h2>
             {editingId ? 'Edit event' : 'Create a new event'}
           </h2>
-
+         <button
+  type="button"
+  className="secondary-btn"
+  onClick={loadAllBookings}
+>
+  View All Bookings
+</button>
           <form
             className="admin-form"
             onSubmit={handleEventSubmit}
@@ -1048,6 +1083,25 @@ localStorage.removeItem('eventifySelectedEvent')
           </form>
         </section>
       )}
+      {isAdmin && allBookings.length > 0 && (
+  <section className="all-bookings-section">
+    <h2>All Bookings</h2>
+
+    <div className="all-bookings">
+      {allBookings.map((booking) => (
+        <div className="booking-card" key={booking.id}>
+          <p><strong>Booking ID:</strong> {booking.id}</p>
+          <p><strong>User ID:</strong> {booking.user_id}</p>
+          <p><strong>Event:</strong> {booking.event_name}</p>
+          <p><strong>Quantity:</strong> {booking.quantity}</p>
+          <p><strong>Total Price:</strong> ₹{booking.total_price}</p>
+          <p><strong>Status:</strong> {booking.status}</p>
+          <p><strong>Booking Date:</strong> {booking.booking_date}</p>
+        </div>
+      ))}
+    </div>
+  </section>
+)}
 
       {eventsLoading && <p>Loading events...</p>}
 
