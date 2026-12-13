@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api/events';
+const API_URL = 'https://eventify-q36b.onrender.com/api/events';
 
 function getAuthHeaders() {
   const token = localStorage.getItem('eventifyToken');
@@ -93,3 +93,4 @@ export async function addSeats(eventId, quantity) {
     body: JSON.stringify({ quantity: Number(quantity) })
   }));
 }
+

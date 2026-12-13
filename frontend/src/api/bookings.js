@@ -1,5 +1,5 @@
 
-const API_URL = 'http://localhost:5000/api/bookings';
+const API_URL = 'https://eventify-q36b.onrender.com/api/bookings';
 
 function getAuthHeaders() {
   const token = localStorage.getItem('eventifyToken');
@@ -46,3 +46,4 @@ export async function cancelBooking(bookingId) {
     })
   );
 }
+
