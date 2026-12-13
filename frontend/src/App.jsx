@@ -12,8 +12,7 @@ import {
 import { getMyBookings, getAllBookings, cancelBooking } from './api/bookings'
 import './App.css'
 
-const API_BASE_URL = 'http://localhost:5000'
-
+const API_BASE_URL = 'https://eventify-q36b.onrender.com'
 function App() {
   
   const [screen, setScreen] = useState(() => {
